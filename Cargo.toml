@@ -1,0 +1,17 @@
+[package]
+name = "orgctx"
+version = "0.1.0"
+edition = "2024"
+description = "One file with an organization's Azure standards, used by AI assistants (instruction files, MCP) and pipelines (deployment checks)"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/rA9-001/orgcontext"
+publish = false
+
+[dependencies]
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive"] }
+regex = "1.13.2"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+serde_norway = "0.9.42"
+plansentry = { git = "https://github.com/rA9-001/plansentry", tag = "v0.2.0" }

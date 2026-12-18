@@ -1,0 +1,17 @@
+# In an application's deployment pipeline: check the Bicep what-if against the
+# standards before deploying (next to plansentry, which checks for risky changes).
+steps:
+  - task: AzureCLI@2
+    displayName: Bicep what-if
+    inputs:
+      azureSubscription: my-azure-connection
+      scriptType: bash
+      scriptLocation: inlineScript
+      inlineScript: |
+        az deployment group what-if -g rg-shop-prd -f infra/main.bicep -p infra/prod.bicepparam \
+          --no-pretty-print > "$(Agent.TempDirectory)/whatif.json"
+
+  - script: |
+      orgctx --standards "$(Pipeline.Workspace)/standards/standards.yaml" \
+        check "$(Agent.TempDirectory)/whatif.json" --env prod --format azure
+    displayName: Check against Contoso standards

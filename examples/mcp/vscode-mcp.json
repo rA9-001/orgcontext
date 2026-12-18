@@ -1,0 +1,10 @@
+{
+  "//": "Copy to .vscode/mcp.json: GitHub Copilot in VS Code can then ask orgctx about your standards.",
+  "servers": {
+    "orgctx": {
+      "type": "stdio",
+      "command": "orgctx",
+      "args": ["mcp", "--standards", "${workspaceFolder}/standards.yaml"]
+    }
+  }
+}

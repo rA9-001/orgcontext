@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=../schema/standards.schema.json
+# Contoso's Azure standards: the single source of truth for people, AI assistants
+# and pipelines. Owned by the platform team; change it by pull request.
+#
+#   orgctx instructions   -> AI instruction file (Copilot, Claude Code, Cursor, ...)
+#   orgctx mcp            -> MCP server AI assistants can ask
+#   orgctx check          -> pipeline check of a Bicep what-if against these rules
+
+organization: Contoso
+version: 1
+
+# Shared platform resources per environment. AI and people must use these and
+# never create their own hub, workspace or private DNS zones.
+environments:
+  dev:
+    code: dev
+    subscription: 11111111-1111-1111-1111-111111111111
+    locations: [westeurope]
+    references:
+      hubVnet: /subscriptions/99999999-9999-9999-9999-999999999999/resourceGroups/rg-hub-dev/providers/Microsoft.Network/virtualNetworks/vnet-hub-dev-weu
+      logAnalytics: /subscriptions/99999999-9999-9999-9999-999999999999/resourceGroups/rg-mgmt-dev/providers/Microsoft.OperationalInsights/workspaces/log-platform-dev-weu
+      privateDnsZones: /subscriptions/99999999-9999-9999-9999-999999999999/resourceGroups/rg-dns
+  prod:
+    code: prd
+    subscription: 22222222-2222-2222-2222-222222222222
+    locations: [westeurope, northeurope]
+    references:
+      hubVnet: /subscriptions/99999999-9999-9999-9999-999999999999/resourceGroups/rg-hub-prd/providers/Microsoft.Network/virtualNetworks/vnet-hub-prd-weu
+      logAnalytics: /subscriptions/99999999-9999-9999-9999-999999999999/resourceGroups/rg-mgmt-prd/providers/Microsoft.OperationalInsights/workspaces/log-platform-prd-weu
+      privateDnsZones: /subscriptions/99999999-9999-9999-9999-999999999999/resourceGroups/rg-dns
+
+naming:
+  # Tokens: {abbr} {app} {env} {region}
+  pattern: "{abbr}-{app}-{env}-{region}"
+  regionCodes:
+    westeurope: weu
+    northeurope: neu
+  types:
+    Microsoft.Storage/storageAccounts: { abbr: st, pattern: "{abbr}{app}{env}{region}", maxLength: 24 }
+    Microsoft.KeyVault/vaults: { abbr: kv, maxLength: 24 }
+    Microsoft.Web/sites: { abbr: app }
+    Microsoft.Web/serverfarms: { abbr: asp }
+    Microsoft.Sql/servers: { abbr: sql }
+    Microsoft.Network/privateEndpoints: { abbr: pe }
+    Microsoft.Insights/components: { abbr: appi }
+
+tags:
+  required: [owner, costCenter, environment]
+  allowedValues:
+    environment: [dev, prod]
+
+skus:
+  denied:
+    Microsoft.Web/serverfarms: [F1, D1]      # free/shared plans
+    Microsoft.Cache/redis: [Basic]           # no SLA
+
+network:
+  # These must be reached through a private endpoint, with public access disabled.
+  privateEndpointRequired:
+    - Microsoft.Storage/storageAccounts
+    - Microsoft.KeyVault/vaults
+    - Microsoft.Sql/servers
+
+modules:
+  - resourceType: Microsoft.Storage/storageAccounts
+    source: br:contosoacr.azurecr.io/bicep/storage-account:2.1
+    notes: Includes private endpoint, diagnostics and required tags.
+  - resourceType: Microsoft.KeyVault/vaults
+    source: br:contosoacr.azurecr.io/bicep/key-vault:1.4
+  - resourceType: Microsoft.Web/sites
+    source: br:contosoacr.azurecr.io/bicep/web-app:3.0
+    notes: Uses VNet integration and the platform Log Analytics workspace.
+
+# Industry rules are not repeated here: reference an existing baseline instead.
+baseline:
+  psrule: Azure.GA_2025_09

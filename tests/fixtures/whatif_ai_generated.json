@@ -1,0 +1,205 @@
+{
+ "status": "Succeeded",
+ "changes": [
+  {
+   "changeType": "Create",
+   "resourceId": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-shop-prd/providers/Microsoft.Storage/storageAccounts/stshopprod",
+   "after": {
+    "type": "Microsoft.Storage/storageAccounts",
+    "name": "stshopprod",
+    "location": "eastus",
+    "tags": {
+     "owner": "team-shop",
+     "environment": "prod"
+    },
+    "sku": {
+     "name": "Standard_LRS"
+    },
+    "properties": {
+     "publicNetworkAccess": "Enabled"
+    }
+   }
+  },
+  {
+   "changeType": "Create",
+   "resourceId": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-shop-prd/providers/Microsoft.Web/serverfarms/asp-shop-prd-weu",
+   "after": {
+    "type": "Microsoft.Web/serverfarms",
+    "name": "asp-shop-prd-weu",
+    "location": "westeurope",
+    "tags": {
+     "owner": "team-shop",
+     "costCenter": "4711",
+     "environment": "prod"
+    },
+    "sku": {
+     "name": "F1"
+    }
+   }
+  },
+  {
+   "changeType": "Create",
+   "resourceId": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-shop-prd/providers/Microsoft.Web/sites/app-shop-prd-weu",
+   "after": {
+    "type": "Microsoft.Web/sites",
+    "name": "app-shop-prd-weu",
+    "location": "westeurope",
+    "tags": {
+     "owner": "team-shop",
+     "costCenter": "4711",
+     "environment": "prod"
+    },
+    "properties": {
+     "httpsOnly": true
+    }
+   }
+  },
+  {
+   "changeType": "Create",
+   "resourceId": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-shop-prd/providers/Microsoft.Web/sites/app-shop-prd-weu/providers/Microsoft.Insights/diagnosticSettings/diag",
+   "after": {
+    "type": "Microsoft.Insights/diagnosticSettings",
+    "name": "diag",
+    "properties": {
+     "workspaceId": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-shop-prd/providers/Microsoft.OperationalInsights/workspaces/log-shop"
+    }
+   }
+  },
+  {
+   "changeType": "Create",
+   "resourceId": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-shop-prd/providers/Microsoft.OperationalInsights/workspaces/log-shop",
+   "after": {
+    "type": "Microsoft.OperationalInsights/workspaces",
+    "name": "log-shop",
+    "location": "westeurope",
+    "tags": {
+     "owner": "team-shop",
+     "costCenter": "4711",
+     "environment": "production"
+    }
+   }
+  },
+  {
+   "changeType": "Create",
+   "resourceId": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-shop-prd/providers/Microsoft.KeyVault/vaults/kv-shop-prd-weu",
+   "after": {
+    "type": "Microsoft.KeyVault/vaults",
+    "name": "kv-shop-prd-weu",
+    "location": "westeurope",
+    "tags": {
+     "owner": "team-shop",
+     "costCenter": "4711",
+     "environment": "prod"
+    },
+    "properties": {
+     "publicNetworkAccess": "Disabled"
+    }
+   }
+  },
+  {
+   "changeType": "Create",
+   "resourceId": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-shop-prd/providers/Microsoft.Network/privateEndpoints/pe-shopkv-prd-weu",
+   "after": {
+    "type": "Microsoft.Network/privateEndpoints",
+    "name": "pe-shopkv-prd-weu",
+    "location": "westeurope",
+    "tags": {
+     "owner": "team-shop",
+     "costCenter": "4711",
+     "environment": "prod"
+    },
+    "properties": {
+     "subnet": {
+      "id": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-shop-prd/providers/Microsoft.Network/virtualNetworks/vnet-shop-prd-weu/subnets/snet-pe"
+     },
+     "privateLinkServiceConnections": [
+      {
+       "properties": {
+        "privateLinkServiceId": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-shop-prd/providers/Microsoft.KeyVault/vaults/kv-shop-prd-weu",
+        "groupIds": [
+         "vault"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "changeType": "Create",
+   "resourceId": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-shop-prd/providers/Microsoft.Network/privateEndpoints/pe-shopkv-prd-weu/privateDnsZoneGroups/default",
+   "after": {
+    "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
+    "properties": {
+     "privateDnsZoneConfigs": [
+      {
+       "properties": {
+        "privateDnsZoneId": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-shop-prd/providers/Microsoft.Network/privateDnsZones/privatelink.vaultcore.azure.net"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "changeType": "Create",
+   "resourceId": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-shop-prd/providers/Microsoft.Network/privateDnsZones/privatelink.vaultcore.azure.net",
+   "after": {
+    "type": "Microsoft.Network/privateDnsZones",
+    "name": "privatelink.vaultcore.azure.net",
+    "location": "global",
+    "tags": {
+     "owner": "team-shop",
+     "costCenter": "4711",
+     "environment": "prod"
+    }
+   }
+  },
+  {
+   "changeType": "Create",
+   "resourceId": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-shop-prd/providers/Microsoft.Network/virtualNetworks/vnet-shop-prd-weu/virtualNetworkPeerings/to-legacy",
+   "after": {
+    "type": "Microsoft.Network/virtualNetworks/virtualNetworkPeerings",
+    "properties": {
+     "remoteVirtualNetwork": {
+      "id": "/subscriptions/99999999-9999-9999-9999-999999999999/resourceGroups/rg-legacy/providers/Microsoft.Network/virtualNetworks/vnet-legacy"
+     }
+    }
+   }
+  },
+  {
+   "changeType": "Modify",
+   "resourceId": "/subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-shop-prd/providers/Microsoft.Web/sites/app-api-prd-weu",
+   "before": {
+    "type": "Microsoft.Web/sites",
+    "name": "app-api-prd-weu",
+    "location": "westeurope",
+    "tags": {
+     "owner": "team-shop",
+     "costCenter": "4711",
+     "environment": "prod"
+    }
+   },
+   "after": {
+    "type": "Microsoft.Web/sites",
+    "name": "app-api-prd-weu",
+    "location": "westeurope",
+    "tags": {
+     "owner": "team-shop",
+     "costCenter": "4711",
+     "environment": "prod"
+    },
+    "properties": {
+     "httpsOnly": true
+    }
+   },
+   "delta": [
+    {
+     "path": "properties.httpsOnly",
+     "propertyChangeType": "Create",
+     "after": true
+    }
+   ]
+  }
+ ]
+}

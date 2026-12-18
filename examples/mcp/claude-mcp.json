@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "orgctx": {
+      "command": "orgctx",
+      "args": ["mcp", "--standards", "standards.yaml"]
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "orgctx standards file",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["organization", "version", "environments", "naming"],
+  "properties": {
+    "organization": { "type": "string" },
+    "version": { "type": "integer", "minimum": 1 },
+    "environments": {
+      "type": "object",
+      "description": "Environments and the shared platform resources each must use",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["locations"],
+        "properties": {
+          "code": { "type": "string", "description": "Short form used in names, e.g. prd" },
+          "subscription": { "type": "string" },
+          "locations": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "references": {
+            "type": "object",
+            "description": "Shared resources by kind (hubVnet, logAnalytics, privateDnsZones, ...): Azure resource ids",
+            "additionalProperties": { "type": "string", "pattern": "^/subscriptions/" }
+          }
+        }
+      }
+    },
+    "naming": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pattern"],
+      "properties": {
+        "pattern": { "type": "string", "description": "Tokens: {abbr} {app} {env} {region}" },
+        "regionCodes": { "type": "object", "additionalProperties": { "type": "string" } },
+        "types": {
+          "type": "object",
+          "description": "Per ARM resource type",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["abbr"],
+            "properties": {
+              "abbr": { "type": "string" },
+              "pattern": { "type": "string" },
+              "maxLength": { "type": "integer" }
+            }
+          }
+        }
+      }
+    },
+    "tags": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "required": { "type": "array", "items": { "type": "string" } },
+        "allowedValues": { "type": "object", "additionalProperties": { "type": "array", "items": { "type": "string" } } }
+      }
+    },
+    "skus": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "denied": { "type": "object", "additionalProperties": { "type": "array", "items": { "type": "string" } } }
+      }
+    },
+    "network": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "privateEndpointRequired": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["resourceType", "source"],
+        "properties": {
+          "resourceType": { "type": "string" },
+          "source": { "type": "string", "description": "e.g. br:myacr.azurecr.io/bicep/storage-account:2.1" },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "baseline": {
+      "type": "object",
+      "description": "Industry baselines to apply, e.g. psrule: Azure.GA_2025_09",
+      "additionalProperties": { "type": "string" }
+    }
+  }
+}

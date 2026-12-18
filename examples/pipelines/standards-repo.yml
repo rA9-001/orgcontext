@@ -1,0 +1,14 @@
+# Pipeline of the repository that holds standards.yaml (owned by the platform team).
+# On every change: validate the file and regenerate the AI instruction file.
+trigger:
+  branches: { include: [main] }
+
+steps:
+  - script: cargo install --locked --git https://github.com/rA9-001/orgcontext
+    displayName: Install orgctx
+  - script: orgctx --standards standards.yaml validate
+    displayName: Validate standards
+  - script: orgctx --standards standards.yaml instructions --out generated/copilot-instructions.md
+    displayName: Generate AI instructions
+  - publish: generated
+    artifact: ai-instructions   # app repos copy this to .github/copilot-instructions.md / AGENTS.md
